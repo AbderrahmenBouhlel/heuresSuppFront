@@ -1,0 +1,159 @@
+
+
+
+<div class="p-4  rounded-xl border mt-8 h-full border-gray-200 shadow mb-8">
+
+
+    @if (isStoreInitializing$()){
+        <!-- 🌟 Skeleton shimmer while loading -->
+        <div class="flex flex-col gap-3 animate-fade-in">
+            <div class="h-5 w-1/3 rounded-md shimmer"></div>
+            <div class="h-4 w-1/2 rounded-md shimmer mt-1"></div>
+
+            <!-- Upload box skeleton -->
+            <div class="mt-6 w-full h-44 rounded-lg shimmer"></div>
+
+            <!-- Buttons / helper text skeleton -->
+            <div class="flex flex-col md:flex-row items-start md:items-center mt-6 gap-4">
+                <div class="h-8 w-48 rounded-md shimmer"></div>
+                <div class="h-4 w-64 rounded-md shimmer"></div>
+            </div>
+        </div>
+    }
+    @else {
+        <h2 class="text-lg font-semibold">📂 Importer les Charges Horaires</h2>
+        <p class="text-sm text-gray-500 mt-2">Importez le fichier CSV ou XLSX contenant les charges horaires des enseignants</p>
+
+
+        @if(!selectedFile()){
+            <label 
+                (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave($event)"
+                (drop)="onDrop($event)"
+                for="fileInput"
+                class="mt-8 flex flex-col items-center justify-center w-full border-2 border-dashed border-gray-200 rounded-lg
+                    transition-all duration-400 ease-in-out gap-5
+                cursor-pointer hover:border-indigo-400 p-6  "
+            >
+                <mat-icon class="text-[3rem]! text-gray-400! w-fit! h-fit!">upload</mat-icon>
+                <span 
+                    class="
+                        text-md
+                        sm:text-lg
+                        md:text-xl
+                        pointer-events-none
+                        font-semibold cursor-pointer text-black 
+                    "
+                >
+                    Glisser-deposer votre fichier ici
+                </span>
+                <span class="
+                        text-sm
+                        md:text-base
+                        pointer-events-none
+                        font-semibold cursor-pointer text-black 
+                    "
+                >
+                    ou cliquer pour selectionner un fichier
+                </span>
+                <span class="text-xs pointer-events-none font-semibold text-black bg-gray-200 px-2 py-1 rounded-lg">CSV/XLSX</span>
+                
+                
+                <input 
+                    #fileInput
+                    id="fileInput" 
+                    type="file" 
+                    (change)="onFileSelected($event)" 
+                    class="hidden"
+                    accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                />
+            </label>
+
+
+            <div class="flex flex-col md:flex-row  items-start md:items-center mt-4 gap-4 ">
+                <button (click)="downloadTemplate()" class=" px-2 py-1 
+                    cursor-pointer active:scale-95 transition-all duration-200 ease-in-out
+                    rounded-lg border border-gray-200 bg-white shadow-sm flex items-center"
+                >
+                    <mat-icon class="text-[15px]! flex! items-center!">download</mat-icon>
+                    <span class="text-sm text-gray-800 font-semibold ">Téléchargez le modèle </span>
+                </button>
+                <p class="text-gray-400 text-xs">Téléchargez le modèle de fichier pour vous assurer du bon format .</p>
+
+            </div>
+        }
+        @else{
+            <!-- dispaly selected file name -->
+            <div class="flex gap-2 border border-gray-200 rounded-lg p-2 mt-3 items-center">
+                <mat-icon>attach_file</mat-icon>
+                <div>
+                    <p class="text-gray-600 text-sm">Fichier importé:</p>
+                    <span class="text-sm text-gray-700 font-semibold">{{ selectedFileName() }}</span>
+                </div>
+            </div>
+
+            @if (selectedFileContent() ; as tableData){
+                <div class="mt-2">
+                    <h3 class="text-md font-semibold mt-4 mb-4">Aperçu des données importées ({{ tableData.rows.length }} premiers enregistrements)</h3>  
+                    @if (tableData.rows.length === 0) {
+                        <p class="text-gray-500 text-sm">Aucune donnée disponible dans le fichier importé.</p>
+                    } 
+                    @else {
+                        <div class="overflow-x-auto rounded-xl shadow border border-gray-200">
+                            <table  class="min-w-full bg-white text-left text-sm divide-y divide-gray-300 text-gray-600">
+                                <thead class="bg-gray-100 text-xs uppercase text-gray-500">
+                                    @for (item of tableData.headers; track $index) {
+                                        <th scope="col" class="px-6 py-3 font-medium tracking-wide">{{item}}</th>
+                                    }
+
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    @for (row of tableData.rows; track $index) {
+                                        <tr class="hover:bg-gray-50 transition-colors">
+                                            @for (header of tableData.headers; track $index) {
+                                                <td class="px-6 py-3 whitespace-nowrap">{{ row[header] }}</td>
+                                            }
+                                        </tr>
+                                    }
+                                </tbody>
+                            
+                            </table>
+                        </div>
+                    }
+                </div>
+            }  
+
+            <div class="flex flex-col md:flex-row  items-start md:items-center mt-4 gap-4 ">
+                <button (click)="clearSelectedFile()" class=" px-2 py-1 
+                    cursor-pointer active:scale-95 transition-all duration-200 ease-in-out
+                    rounded-lg border border-gray-200 bg-white shadow-sm flex items-center"
+                >
+                    <mat-icon class="text-[15px]! flex! items-center!">close_small</mat-icon>
+                    <span class="text-sm text-gray-800 font-semibold ">Supprimer le fichier</span>
+                </button>
+                <p class="text-gray-400 text-xs">Cliquez sur « Supprimer le fichier » pour retirer le fichier sélectionné et réinitialiser le formulaire.</p>
+
+            </div>
+        
+        }
+    }
+   
+
+
+    @if (validationErrorMessage()) {
+        <div class="mt-4 p-4 rounded-lg border border-red-200 bg-red-50 shadow-sm animate-fade-in">
+            <div class="flex justify-between items-start">
+            <div class="text-red-700 text-sm leading-relaxed" [innerHTML]="validationErrorMessage()"></div>
+            <button 
+                (click)="clearErrorMessage()" 
+                class="ml-4 text-xs text-red-500 hover:text-red-700 hover:scale-105 cursor-pointer active:scale-95 transition"
+                title="Fermer l'erreur">
+                ✖
+            </button>
+            </div>
+        </div>
+    }
+
+
+</div>
+

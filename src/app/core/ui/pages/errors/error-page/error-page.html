@@ -1,0 +1,26 @@
+
+
+<div class="flex flex-col items-center justify-center min-h-screen bg-gray-50 p-6 text-center">
+  <h1 class="text-4xl font-bold mb-4 text-red-600">⚠️ Error</h1>
+  <p class="text-lg mb-6 text-gray-700">{{ message() }}</p>
+  <button 
+    (click)="retry()" 
+    class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition"
+  >
+    Retry
+  </button>
+</div>
+
+
+
+
+<app-error-layout
+    [title]="'505 - Serveur Error'"
+    [message]="'message()'"
+    [imageUrl]="'assets/images/error_403.png'"
+    [actionLabel]="'Retry'"
+    (action)="retry()"
+    [primaryStyle]="'red'"
+>
+
+</app-error-layout>

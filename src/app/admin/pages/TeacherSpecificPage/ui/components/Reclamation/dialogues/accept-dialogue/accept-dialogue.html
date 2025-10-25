@@ -1,0 +1,150 @@
+<div class="bg-white shadow-sm border overflow-y-auto max-h-[85vh] border-gray-200 rounded-xl p-4">
+
+    <h1 class="font-semibold text-xl">Gérer la réclamation acceptée</h1>
+
+    <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-lg my-4">
+        <!-- reclamtion claims -->
+        <div class="flex flex-wrap gap-1.5 min-w-0">
+            @for (claim of sem1Claims; track $index) {
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-white border border-gray-200 text-gray-700 truncate">
+                Sem 1 / {{ claim }}
+            </span>
+            }
+            @for (claim of sem2Claims; track $index) {
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-white border border-gray-200 text-gray-700 truncate">
+                Sem 2 / {{ claim }}
+            </span>
+            }
+        </div>
+        <!-- reclamation message -->
+        <div role="article" aria-label="Message de réclamation"
+            class="rounded-md p-3 max-h-40 overflow-y-auto bg-gray-50 border-l-4 border-indigo-300 text-sm text-gray-700 italic mt-4">
+            <div class="flex items-start gap-1.5">
+                <span class="text-base" aria-hidden="true">💬</span>
+                <p class="break-words text-sm text-gray-700 italic">
+                    {{ reclmationMessage || "Aucun message fourni par l'enseignant." }}
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+
+    <hr class="my-4 border-gray-200" />
+
+    <!-- required actions -->
+    <h1 class="font-semibold text-xl">Actions requises</h1>
+
+    <!-- teaching load update panel -->
+    <div class="border bg-gray-50/50 border-gray-200 rounded-lg p-4 mt-4">
+        <div class="flex items-center justify-between">
+            <h1 class="font-semibold text-lg">1. Mettre à jour la charge d’enseignement</h1>
+            <!-- update stauts pending/completed-->
+            @if(isPending()){
+                <p class="text-gray-500 text-sm bg-gray-50 rounded-xl px-2 border border-gray-200">en attente</p>
+            }
+            @else {
+                <p class="text-green-500 text-sm bg-green-50 rounded-xl px-2 border border-green-200">prêt à envoyer</p>
+            }
+        </div>
+
+        <!-- update panel-->
+        <div class="grid grid-rows-1 grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+            <!-- semseter updates -->
+            @for (semCode of semCodes; track $index) {
+                <div class="flex flex-col">
+                    <p class="text-lg font-semibold mx-auto rounded-lg px-3 py-1">{{ semCode === "sem1" ? "Semestre 1" : "Semestre 2"  }}</p>
+                    @for (courseCode of courseTypes; track $index) {
+                        <div class="flex  sm:gap-2 lg:gap-8 px-4 items-center justify-start border-b py-2">
+                            <p class="text-gray-600 w-8! text-left font-semibold text-md">{{ courseCode }}:</p>
+                            <div class="flex justify-start items-center gap-1">
+                                <p class="w-6">{{ getPreviousValue(semCode ,courseCode) }}</p>
+                                <span class="text-sm text-gray-500 font-bold">→</span>
+                                <div class="relative focus-within:!block">
+                                    <input type="number" min="0" 
+                                        class="w-14 border border-gray-300 rounded-md px-1 py-1 
+                                        border-dashed 
+                                        text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 
+                                        focus:border-transparent"
+                                        [ngClass]="{
+                                            'border-green-500 not-[&:focus]:bg-green-50': newTeachingLoad()[semCode][courseCode] !== getPreviousValue(semCode ,courseCode),
+                                            'border-gray-300': newTeachingLoad()[semCode][courseCode] === getPreviousValue(semCode ,courseCode)
+                                        }"
+                                        [(ngModel)]="tempTeachingLoads[semCode][courseCode]"
+                                        (focus)="btnElem.style.display='block'"
+                                        (blur)="onInputBlur($event, btnElem ,inputElement , semCode, courseCode)"
+                                        #inputElement
+                                    />
+                                    <button class="absolute left-full translate-x-3 top-1/2 transform  hidden  hover:scale-105 transition-all duration-150 ease-in-out
+                                        -translate-y-1/2 bg-indigo-500 text-white cursor-pointer rounded-md px-2 py-1 text-xs"
+                                        (click)="onUpdate(semCode, courseCode, btnElem)" #btnElem
+                                    >
+                                        Sauver
+                                    </button>
+
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                    }
+                </div>
+                
+            }
+        </div>
+    </div>
+
+
+    <!-- notification message generation -->
+    <div class="border bg-gray-50/50 border-gray-200 rounded-lg p-4 mt-12">
+        <div class="flex items-center justify-between">
+            <h1 class="font-semibold text-lg">2. Notifier l’enseignant</h1>
+            <!-- update stauts pending/completed-->
+            @if(isPending()){
+                <p class="text-gray-500 text-sm bg-gray-50 rounded-xl px-2 border border-gray-200">en attente</p>
+            }
+            @else {
+                <p class="text-green-500 text-sm bg-green-50 rounded-xl px-2 border border-green-200">prêt à envoyer</p>
+            }
+           
+        </div>
+
+        <div class="mt-4">
+            <p class="font-semibold">Message à l’enseignant</p>
+            <textarea 
+                name="" 
+                id=""
+                class="w-full mt-2 border border-none rounded-md px-3 py-2 
+                resize-none h-28 bg-gray-200/50
+                text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                [(ngModel)]="teacherNotificationMessage"
+            ></textarea>
+        </div>
+
+    </div>
+
+
+    <!-- final action btns -->
+    <div class="flex  items-center justify-between gap-4 px-8 mt-6">
+        <button 
+            class="px-4 text-sm py-2 rounded-md flex-1 bg-white border border-gray-300
+                hover:bg-gray-100 hover:border-gray-400 cursor-pointer
+             text-black transition-colors duration-150 ease-in-out"
+            (click)="onCancel()"
+        >
+            Annuler
+        </button>
+        <button 
+            class="px-4 py-2 flex-1 rounded-md bg-blue-600 text-white transition-colors duration-150 ease-in-out"
+            (click)="onAccept()"
+            [disabled]="isPending()"
+            [ngClass]="{
+                'cursor-not-allowed opacity-50': isPending(),
+                'cursor-pointer hover:bg-blue-700': !isPending(),
+            }"
+        >
+            Accepter la réclamation
+        </button>
+     
+
+</div>

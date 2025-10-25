@@ -1,0 +1,93 @@
+
+
+
+<div class="flex flex-col gap-6 py-12 pt-16 relative h-fit
+     lg:px-62 md:px-16 sm:px-8 xs:px-4
+">
+
+  
+    <app-header
+        [teacherInfo]="teacherInfo$()"
+        [hasActiveReclamation]="hasPendingReclamation$()"
+    >
+    </app-header>
+
+    <div class="flex flex-col gap-2 p-8 bg-transparent shadow rounded-xl">
+        <div class="grid bg-white py-2 px-2  gap-2 md:gap-4 rounded-lg
+            xs:grid-cols-1 
+            sm:grid-cols-2
+            md:grid-cols-3 md:rounded-full
+            lg:grid-cols-3
+        ">
+            <div 
+                class="flex justify-center items-center cursor-pointer gap-2 text-xs sm:text-sm font-semibold rounded-2xl px-4 py-1 w-full"
+                (click)="changeTab(TabOption.CHARGES_PROGRESS)"
+                [ngClass]="{'bg-green-100/60 text-green-700': selectedTab === TabOption.CHARGES_PROGRESS }"
+            >
+                <mat-icon class="text-base sm:text-lg">calculate</mat-icon>
+                <p>Charges & Progress</p>
+            </div>
+
+            <div 
+                class="flex justify-center items-center cursor-pointer gap-2 text-xs sm:text-sm font-semibold rounded-2xl px-4 py-1 w-full"
+                (click)="changeTab(TabOption.RECLAMATIONS)"
+                [ngClass]="{'bg-orange-100/60 text-orange-700': selectedTab === TabOption.RECLAMATIONS }"
+            >
+                <mat-icon class="text-base sm:text-lg">warning</mat-icon>
+                <p>Réclamations</p>
+            </div>
+
+            <div 
+                class="flex justify-center items-center cursor-pointer gap-2 text-xs sm:text-sm font-semibold rounded-2xl px-4 py-1 w-full"
+                (click)="changeTab(TabOption.HISTORIQUE)"
+                [ngClass]="{'bg-purple-100/60 text-purple-700': selectedTab === TabOption.HISTORIQUE }"
+            >
+                <mat-icon class="text-base sm:text-lg">history</mat-icon>
+                <p>Historique</p>
+            </div>
+        </div>
+
+
+        @switch (selectedTab) {
+            @case (TabOption.CHARGES_PROGRESS) {
+                <div class="p-4">
+                    <app-teaching-summary-component
+                     [currentProcessStatusVM]="teacherLoadsVM$()">
+                    </app-teaching-summary-component>
+                    <app-process-status-component
+                     [currentProcessStatusVM]="overtimeProcessVM$()"
+                    ></app-process-status-component>
+                </div>
+            }
+            @case (TabOption.RECLAMATIONS) {
+                <div class="p-4">
+                    @if (isCurrentYear) {
+                        <app-reclamation-view-component>
+                        </app-reclamation-view-component>
+                    }
+                    @else {
+                        <app-empty-state-component
+                            icon="history_toggle_off"
+                            title="Aucune donnée disponible"
+                            message=" Les réclamations ne sont pas disponibles pour les années universitaires précédentes."
+                        >
+                        </app-empty-state-component>
+                    }  
+                </div>
+            }
+            @case (TabOption.HISTORIQUE) {
+                <div class="p-4">
+                    <app-historique
+                        [history]="teacherHistoryVM$()"
+                    ></app-historique>
+                </div>
+            }
+        }
+        
+
+    </div>
+
+
+
+    
+</div>

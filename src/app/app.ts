@@ -1,12 +1,21 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
+import { AuthStore } from './core/shared/auth/uiStore/AuthStore';
+import { ToastrService } from 'ngx-toastr';
+import { AppAuthWatcher } from './core/routing/wtachers/AppAuthWatcher';
+import { OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet ],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('heures_supp_front');
+export class App  {
+  _authWatcher = inject(AppAuthWatcher);
+  constructor(private authStore: AuthStore, private router: Router , 
+              private toastr: ToastrService) {
+  }
+
+
 }

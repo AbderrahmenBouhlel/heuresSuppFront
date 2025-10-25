@@ -1,0 +1,32 @@
+<div class="block lg:hidden border-[1px] border-gray-400/30 p-4 rounded-lg shadow-sm">
+    <h3 class="font-medium mb-2">Semestre 1</h3>
+    <div class="flex justify-between">
+        <div class="flex flex-col">
+        <p><span class="text-gray-500">Cours: </span><span class="font-semibold">{{ loads.C.assigned }}h/sem</span></p>
+        <p><span class="text-gray-500">TP: </span><span class="font-semibold">{{ loads.TP.assigned }}h/sem</span></p>
+        </div>
+        <div class="flex flex-col">
+        <p><span class="text-gray-500">TD: </span><span class="font-semibold">{{ loads.TD.assigned }}h/sem</span></p>
+        <p><span class="text-gray-500">TD équiv: </span><span class="font-semibold">{{ loads.sommeTDEquiv.toFixed(1) }}h/sem</span></p>
+        </div>
+    </div>
+
+    @if (mode === "teacher") {
+        <button 
+            class="py-1 text-sm font-[400] cursor-pointer text-white w-full flex items-center gap-1 mt-2 justify-center rounded transition-all duration-150 ease-linear"
+            [class.bg-green-500]="!isDisabled"
+            [class.hover:bg-green-600]="!isDisabled"
+            [class.bg-stone-400]="isDisabled"
+            [class.opacity-40]="isDisabled"
+            [class.cursor-not-allowed!]="isDisabled"
+            [disabled]="isDisabled"
+            *ngIf="showVerifierBtn"
+            (click)="onVerify()">
+            <mat-icon class="text-sm! flex! items-center!">check</mat-icon>
+            {{btnText}}
+        </button>
+        <span *ngIf="hideVerifierBtn" class="text-green-700 text-sm font-medium">✓ Vérifié</span>
+
+    }
+   
+</div> 

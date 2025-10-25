@@ -1,0 +1,36 @@
+
+    <!-- desktop view-->
+    <td>{{semesterName}}</td>
+    <td class="px-4 py-2">{{ loads.C.assigned }}</td>
+    <td class="px-4 py-2">{{ loads.TD.assigned }}</td>
+    <td class="px-4 py-2">{{ loads.TP.assigned }}</td>
+    <td class="px-4 py-2">{{ loads.sommeTDEquiv.toFixed(2) }}</td>
+    
+
+    @if (mode === "teacher") {
+        <td class="px-4 py-2 h-12 relative flex justify-start">
+            <div class="absolute left-1/2 top-1/2  w-full -translate-x-1/2  -translate-y-1/2 ">
+                <button 
+                    class="px-3 py-1 text-sm font-[400] cursor-pointer text-white rounded flex items-center 
+                    gap-1transform whitespace-nowrap"
+                    [class.bg-green-500]="!isDisabled"
+                    [class.hover:bg-green-600]="!isDisabled"
+                    [class.bg-stone-400]="isDisabled"
+                    [class.opacity-40]="isDisabled"
+                    [class.cursor-not-allowed!]="isDisabled"
+                    [disabled]="isDisabled"
+                    *ngIf="showVerifierBtn"
+                    (click)="onVerify()">
+                    <mat-icon  class="text-sm! flex! items-center!">check</mat-icon>
+                    {{btnText}}
+                </button>
+                <span *ngIf = "hideVerifierBtn" class="text-green-700 text-sm text-center font-medium">✓ Vérifié</span>
+            </div>
+    
+        </td>
+
+    }
+ 
+
+
+

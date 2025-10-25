@@ -1,0 +1,62 @@
+<div class="w-full px-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 ">
+  
+      <!-- Répartition des enseignants par Département -->
+      <div class="bg-white shadow-sm rounded-xl p-6">
+        <h2 class="font-semibold text-gray-800 mb-4">Répartition des heures supplementaire par Département</h2>
+        <div class="relative w-full" style="height: 18rem;">
+          <canvas
+            baseChart
+            class="absolute inset-0 w-full h-full"
+            [type]="'pie'"
+            [data]="{ labels: deptLabels, datasets: [deptData] }"
+            [options]="chartOptions">
+          </canvas>
+        </div>
+      </div>
+  
+      <!-- Répartition par Grade -->
+      <div class="bg-white shadow-sm rounded-xl p-6">
+        <h2 class="font-semibold text-gray-800 mb-4">Répartition des heures sup par Grade</h2>
+        <div class="relative w-full" style="height: 18rem;">
+          <canvas
+            baseChart
+            class="absolute inset-0 w-full h-full"
+            [type]="'pie'"
+            [data]="{ labels: gradeLabels, datasets: [gradeData] }"
+            [options]="chartOptions">
+          </canvas>
+        </div>
+      </div>
+  
+       <!--Évolution des heures sup par année -->
+      <div class="bg-white shadow-sm rounded-xl p-6 md:col-span-2">
+        <h2 class="font-semibold text-gray-800 mb-4">Évolution des heures sup par année</h2>
+        <div class="relative w-full" style="height: 20rem;">
+          <canvas
+            baseChart
+            class="absolute inset-0 w-full h-full"
+            [type]="'bar'"
+            [data]="{ labels: lineLabels, datasets: [lineData] }"
+            [options]="lineChartOptions">
+          </canvas>
+        </div>
+      </div>
+  <!--
+       État de paiement des heures sup 
+      <div class="bg-white shadow-sm rounded-xl p-6">
+        <h2 class="font-semibold text-gray-800 mb-4">État de paiement des heures sup</h2>
+        <div class="relative w-full" style="height: 18rem;">
+          <canvas
+            baseChart
+            class="absolute inset-0 w-full h-full"
+            [type]="'pie'"
+            [data]="{ labels: statusLabels, datasets: [statusData] }"
+            [options]="chartOptions">
+          </canvas>
+        </div>
+      </div> -->
+  
+    </div>
+  </div>
+  

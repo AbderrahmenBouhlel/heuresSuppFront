@@ -1,0 +1,42 @@
+
+
+<app-side-bar-component
+    [sideBarItems]="sideBarItems"
+    class="z-50 fixed left-0"
+    [style]="{
+        height: 'calc(100vh - ' + navBarHeight + ')',
+        top: navBarHeight
+    }"
+>
+</app-side-bar-component>
+
+<!-- header section -->
+<app-nav-bar
+    [logoUrl]="'/assets/images/issatSo.png'"
+    [title]="'Dashboard Administrateur - ISSAT'"
+    [user]="getUser()"
+    [profile]="getProfile()"
+    (logout)="onLogout()"
+    [showLogout]="false"
+    class="fixed top-0 left-0 right-0 z-40"
+>
+        <app-notification-bell-component
+        notification
+        (select)="handleNotificationSelect($event)"
+    ></app-notification-bell-component>
+</app-nav-bar>
+
+
+<!--sharedSideBar -->
+
+<div 
+    class="md:pl-0"
+    [style.height]="'100vh'"
+    [style.paddingTop]="navBarHeight"
+    [style.paddingLeft]="sideBarWidth"
+        >
+    <router-outlet
+    ></router-outlet>
+
+</div>
+

@@ -1,0 +1,50 @@
+<div class="flex flex-col items-center justify-center min-h-screen bg-gray-50 px-6 text-center">
+  <!-- Optional illustration -->
+  <ng-container *ngIf="imageUrl">
+    <img 
+      [src]="imageUrl" 
+      alt="Error Illustration" 
+      class="w-[35rem] h-[25rem] mb-8 "
+    />
+  </ng-container>
+
+  <!-- Title -->
+  <h1 class="text-5xl font-extrabold text-gray-800 mb-4">
+    {{ title }}
+  </h1>
+
+  <!-- Message -->
+  <p class="text-lg text-gray-600 mb-8 max-w-lg">
+    {{ message }}
+  </p>
+
+  <!-- Action button -->
+  <div class="flex gap-4">
+    <!-- Primary -->
+    <button
+      (click)="onAction()"
+      class="px-6 py-3 rounded-lg cursor-pointer shadow  text-white  transition disabled:opacity-50"
+      [ngClass]="{
+        'bg-blue-500 hover:bg-blue-600': primaryStyle === 'blue',
+        'bg-red-500 hover:bg-red-600 ': primaryStyle === 'red'
+      }"
+    >
+      {{ actionLabel }}
+    </button>
+
+    <!-- Secondary (optional) -->
+    <button
+      *ngIf="secondaryAction && secondaryActionLabel"
+      (click)="onSecondaryAction()"
+      class="px-6 py-3 bg-gray-200 text-gray-700 cursor-pointer rounded-lg shadow hover:bg-gray-300 transition"
+      [ngClass]="{
+        'bg-gray-200 hover:bg-gray-300 text-gray-700': secondaryStyle == 'gray',
+        'bg-blue-100 hover:bg-blue-200 text-blue-700': secondaryStyle == 'blue',
+        'bg-red-100 hover:bg-red-200 text-red-700': secondaryStyle == 'red'
+      }"
+     
+    >
+      {{ secondaryActionLabel }}
+    </button>
+  </div>
+</div>

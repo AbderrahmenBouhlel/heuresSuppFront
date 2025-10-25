@@ -1,0 +1,60 @@
+<div class="bg-white rounded-lg mt-8 shadow-md p-6 w-full text-sm ">
+    <!-- Header -->
+    <div class="flex items-center mb-1"
+        [ngClass]="{'text-gray-900/40': isDisabled, 'text-gray-900': !isDisabled}"
+    >
+       <mat-icon class="text-[19px]!  h-5!">article</mat-icon>
+       <h2 class="font-medium">Documents de Paiement</h2>
+    </div>
+
+    <p class="text-sm mb-6"
+       [ngClass]="{'text-gray-800/40': isDisabled, 'text-gray-800': !isDisabled}"
+    >
+        <span *ngIf="!isReadyToDownload else notReady">Votre mémoire de paiement est prêt</span>
+        <ng-template #notReady>
+            <span> Les documents seront disponibles une fois le processus terminé</span>
+        </ng-template>
+    </p>
+
+    <!-- Buttons -->
+    <div class="
+        grid grid-cols-1 w-full gap-12
+        lg:grid-cols-2
+    ">
+        
+
+        <ng-container *ngIf="yearVM() as vm">
+            <ng-container *ngIf="vm.status === 'loading'">
+                <div class="animate-pulse cursor-not-allowed  w-full bg-gray-200  py-2 px-4 rounded-md min-h-24"></div>
+                <div class="animate-pulse cursor-not-allowed  w-full bg-gray-200  py-2 px-4 rounded-md min-h-24"></div>
+            </ng-container>
+
+            <ng-container *ngIf="vm.status === 'ready'">
+                <button 
+                    class="flex items-center justify-center gap-2 w-full bg-blue-500 cursor-pointer flex-col
+                        disabled:opacity-40 disabled:bg-gray-400 disabled:cursor-not-allowed!
+                        hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-md transition"
+                    [disabled]="isDisabled"
+                    (click)="downloadPaymentMemo()"
+                >
+                    <mat-icon class="text-[19px]! h-5!">article</mat-icon>
+                    Télécharger Mémoire de paiement
+                </button>
+
+                <button 
+                    class="flex items-center justify-center gap-2 w-full bg-blue-500 cursor-pointer flex-col
+                    disabled:opacity-40 disabled:bg-gray-400 disabled:cursor-not-allowed! 
+                    hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-md transition"
+                    [disabled]="isDisabled"
+                    (click)="downloadReceipt()"
+                >
+                    <mat-icon class="text-[19px]! h-5!">download</mat-icon>
+                    Télécharger Reçu
+                </button>
+            </ng-container>
+        </ng-container>
+        
+        
+     
+    </div>
+  </div>

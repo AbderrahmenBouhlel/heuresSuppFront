@@ -1,0 +1,42 @@
+
+<label [for]="id"
+    class="text-sm font-semibold"
+    [ngClass]="{ 'text-gray-400': disabled, 'text-gray-800': !disabled }">
+    {{ label }}
+</label>
+
+
+
+<div class="flex items-center w-full relative rounded-md  " >
+    <input 
+        #dateInput
+        class="w-full focus:outline-none focus:ring-2
+            placeholder:text-gray-400
+         focus:ring-blue-500 rounded-md p-2 bg-stone-100"
+        [matDatepicker]="myPicker" 
+        type="text"
+        placeholder="dd/mm/yyyy" 
+        [value]="value"
+        [disabled]="disabled"
+        (input)="onUserTyping()"
+        (blur)="onBlur()"
+        (dateChange)="onDateChange($event)"
+    >
+    <mat-datepicker-toggle 
+        class="datepicker-toggle absolute right-0 top-1/2 -translate-y-1/2  h-full rounded-none! cursor-pointer"
+        matSuffix [for]="myPicker"
+        [disabled]="disabled"
+        [ngClass]="{
+            'cursor-not-allowed! opacity-50!': disabled,
+
+        }"
+    >
+    </mat-datepicker-toggle>
+</div>
+
+<mat-datepicker #myPicker></mat-datepicker>
+
+
+@if (errorMessage()) {
+    <p class="text-sm text-red-600 mt-1">{{ errorMessage() }}</p>
+}

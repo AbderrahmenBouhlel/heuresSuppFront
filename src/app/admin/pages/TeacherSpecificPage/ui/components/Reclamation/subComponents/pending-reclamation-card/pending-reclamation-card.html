@@ -1,0 +1,104 @@
+<div class="bg-white border border-gray-100 rounded-xl shadow-sm p-4 space-y-4 text-sm">
+  
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+    
+    <!-- Left: Badge + Tags -->
+    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
+      <!-- Status badge -->
+      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-100 font-medium text-xs flex-shrink-0">
+        <mat-icon class="text-sm! flex! items-center! justify-center!" aria-hidden="true">warning</mat-icon>
+        <span>Réclamation active</span>
+      </span>
+
+      <!-- Semester tags -->
+      <div class="flex flex-wrap gap-1.5 min-w-0">
+        @for (claim of sem1Claims; track $index) {
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-white border border-gray-200 text-gray-700 truncate">
+            Sem 1 / {{ claim }}
+          </span>
+        }
+        @for (claim of sem2Claims; track $index) {
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-white border border-gray-200 text-gray-700 truncate">
+            Sem 2 / {{ claim }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- Right: Meta -->
+    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1.5 flex-shrink-0">
+      <!-- Date -->
+      <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-gray-50 border border-gray-100 text-[11px] text-gray-600">
+        <mat-icon class="text-sm! flex! items-center! justify-center!" aria-hidden="true">calendar_today</mat-icon>
+        <span>
+          @if(reclaimedAt ;as reclaimedAt) {
+            {{ reclaimedAt | date: 'shortDate' }}
+          } @else {
+            Date indisponible
+          }
+        </span>
+      </div>
+
+      <!-- Time left -->
+      <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-gray-50 border border-gray-100 text-[11px] text-red-600">
+        <mat-icon class="text-sm! flex! items-center! justify-center!" aria-hidden="true">schedule</mat-icon>
+        <span class="whitespace-nowrap">
+          @if(reclaimedAt) {
+            {{ formatDuration(reclaimedAt) + ' en attente' }}
+          } @else {
+            Durée indisponible
+          }
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message -->
+  <div role="article" aria-label="Message de réclamation" 
+       class="rounded-md p-3 max-h-40 overflow-y-auto bg-gray-50 border-l-4 border-indigo-100 text-sm text-gray-700 italic">
+    <div class="flex items-start gap-1.5">
+      <span class="text-base" aria-hidden="true">💬</span>
+      <p class="break-words text-sm text-gray-700 italic whitespace-pre-line">
+        {{ reclmationMessage || "Aucun message fourni par l'enseignant." }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Admin Actions -->
+  <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-gray-100">
+    <!-- Primary: Accept -->
+    <button
+      type="button"
+      class="flex items-center cursor-pointer gap-1.5 px-2 py-.5 rounded-md bg-green-600 text-white text-xs font-medium shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-200"
+      aria-label="Accepter la réclamation"
+      (click)="acceptReclmation()"
+    >
+      <mat-icon class="text-sm! flex! items-center! justify-center!" aria-hidden="true">check</mat-icon>
+      
+      <span>Accepter</span>
+    </button>
+
+    <!-- Secondary: Reject -->
+    <button
+      type="button"
+      class="flex items-center gap-1 cursor-pointer px-2 py-.5 rounded-md border border-red-200 text-red-600 text-xs font-medium bg-white hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200"
+      aria-label="Rejeter la réclamation"
+      (click)="declineWithOutJust()"
+    >
+      <mat-icon class="text-sm! flex! items-center! " aria-hidden="true">close_small</mat-icon>
+      <span>Rejeter</span>
+    </button>
+
+    <!-- Secondary: Reject with Justification -->
+    <button
+      type="button"
+      class="flex items-center cursor-pointer gap-1.5 px-2 py-.5 rounded-md border border-gray-200 text-gray-700 text-xs font-medium bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-200"
+      aria-label="Rejeter avec justification"
+      (click)="declineWithJust()"
+    >
+      <mat-icon class="text-sm! flex! items-center! justify-center!" aria-hidden="true">edit_document</mat-icon>
+      <span class="whitespace-nowrap">Rejeter + Justif.</span>
+    </button>
+  </div>
+</div>

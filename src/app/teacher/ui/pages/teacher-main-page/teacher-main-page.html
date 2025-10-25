@@ -1,0 +1,65 @@
+
+
+
+
+<div class="block h-full">
+    <app-nav-bar
+        [logoUrl]="'/assets/images/issatSo.png'"
+        [title]="'Dashboard Enseignant - ISSAT'"
+        [user]="getUserData()"
+        [profile]="getTeacherProfile()"
+        (logout)="logout()"
+    >
+    
+        <app-notification-bell-component
+            notification
+            (select)="handleSelect($event)"
+        ></app-notification-bell-component>
+      
+    </app-nav-bar>
+
+    <div class=" mt-8
+        px-12
+        md:px-32
+        lg:px-62
+    "> 
+
+        <!-- select year dropdown-->
+        <div class="flex items-center gap-4 mb-8">
+
+            @if(yearsVM()){
+                <p class="flex items-center text-sm text-black font-semibold">
+                        <mat-icon class="text-gray-700/80! text-sm! flex! items-center! justify-center!">calendar_month</mat-icon>
+                        Année universitaire :
+                </p>
+                <app-dropdown 
+                    placeholder="selecter une anne"
+                    [items]="yearsVM()"
+                    [labelKey] = '"code"'
+                    containerClass="mr-8 text-xs shadow-md 
+                                    rounded-md border border-gray-300/60" 
+                    dropdownClass="text-gray-900 border-gray-300/60 shadow-md"
+                    itemClass="text-gray-900 text-xs hover:bg-gray-100"
+                    [selected]="this.teacherStore.getSelectedYear()"
+                    (selectionChange)="this.teacherStore.select($event!)"
+                    [enabledItems]="getActiveYears()" 
+                >
+                </app-dropdown>
+
+            }
+            
+        </div>
+
+        <app-process-status-component
+            [currentProcessStatusVM]="getCurrentYearProcessStatusVM()"
+        ></app-process-status-component>
+
+        <app-charge-horaire></app-charge-horaire>
+
+        <app-paiment-docs></app-paiment-docs>
+    </div>
+
+
+</div>
+
+

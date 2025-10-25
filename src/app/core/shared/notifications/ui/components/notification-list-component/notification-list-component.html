@@ -1,0 +1,105 @@
+<ul class="">
+
+  @switch (notificationVM.status) {
+          @case ('loading') {
+            <div class="p-4">
+              <div class="animate-pulse space-y-6">
+                <div class="h-14 bg-gray-200 rounded"></div>
+                <div class="h-14 bg-gray-200 rounded"></div>
+                <div class="h-14 bg-gray-200 rounded"></div>
+                <div class="h-14 bg-gray-200 rounded"></div>
+              </div>
+            </div>
+          }
+
+          @case ('error') {
+            <div class="p-4 text-red-500 text-sm">
+              ⚠️ Erreur de chargement
+              <button class="underline text-blue-500 ml-2">Réessayer</button>
+            </div>
+          }
+          
+          @case ('ready') {
+            @for (n of notifications(); track n.id; let isLast = $last) {
+              <div [ngClass]="{ 'space-y-1 px-3 py-1': variant === 'sidebar', '': variant === 'dropdown' }">
+                  <li 
+                    (click)="onSelect(n)"
+                    class=" px-3 py-5 flex flex-col relative cursor-pointer transition hover:bg-gray-50"
+                    [ngClass]="[
+                      variant === 'sidebar' ? 'border rounded-lg p-5' : 'border-l-2',
+                      getNotificationClasses(n)
+                    ]"
+                  >
+                  
+                    <!-- notification content -->
+                    <div 
+                        class="flex gap-3"
+                        [ngClass]="{ 
+                        ' items-center ': variant === 'sidebar', 
+                        ' items-start': variant === 'dropdown' 
+                        }">
+                      <!-- icon -->
+                      <div 
+                        class=" flex items-center justify-center rounded-full bg-gray-100 mb-2" 
+                        [ngClass]="[
+                          variant === 'sidebar' ? 'w-10 h-10' : 'w-8 h-8',
+                          getIconColor(n)
+                        ]">
+                        <mat-icon class="w-full text-inherit h-full flex! items-center! justify-center!">{{ getNotificationIcon(n) }}</mat-icon>
+                      </div>
+                      
+                        <!-- title , subTitle -->
+                      <div class="flex flex-col flex-1 min-w-0">
+                        <div class="font-semibold text-sm text-gray-800"
+                              [ngClass]="{
+                                'truncate': variant === 'dropdown',
+                                'text-base mb-2': variant === 'sidebar'
+                              }"
+                        >{{ getTitle(n) }}</div>
+                        @if(getSubtitle(n) ; as subtitle) {
+                          <div class="text-gray-500 text-xs mb-1 w-full"
+                               [ngClass]="{
+                                'truncate': variant === 'dropdown',
+                                'text-base': variant === 'sidebar'
+                               }"
+                          >
+                            {{ subtitle }}
+                          </div>
+
+                        }
+                        
+                        <!-- created at date -->
+                        <div class="flex items-center space-x-2">
+                          <span class="text-gray-400 text-xs">{{ n.notification.createdAt | relativeTime }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  
+                    <!-- Read/unread indicator -->
+                    <span  
+                      class="w-2 h-2 rounded-full absolute top-3 right-3"
+                      [ngClass]="{'bg-blue-500': !n.readAt, 'bg-gray-300': n.readAt}">
+                    </span>
+
+                    
+                  </li>
+                  <!-- separator except last item -->
+                  @if(!isLast && variant !== 'sidebar') {
+                    <hr  class="border-t items-end border-gray-300 w-4/5  mx-auto" />
+                  }
+              </div>
+              
+         
+              
+            }
+          }
+
+          @default {
+            <div class="p-4 text-gray-400 text-sm text-center">
+              🎉 Aucune notification
+            </div>
+          }
+        }
+  
+ 
+</ul>

@@ -1,0 +1,28 @@
+<div class="w-screen h-full bg-gray-50 flex flex-col items-center justify-center text-center p-x-0 md:px-4"
+    [style.marginTop]="'navBarHeight'">
+
+  <!-- Image -->
+  <img 
+    src="/assets/images/underDev.png" 
+    alt="En cours de développement" 
+    class="w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 object-contain mb-8"
+  />
+
+  <!-- Title -->
+  <h1 class="text-3xl md:text-5xl font-bold text-gray-800 mb-4">
+    Page en cours de développement
+  </h1>
+
+  <!-- Subtitle / Description -->
+  <p class="text-gray-600 text-lg md:text-xl max-w-lg">
+    Nous travaillons dur pour vous apporter cette page. Revenez bientôt pour les mises à jour !
+  </p>
+
+  <!-- Optional Button -->
+  <button 
+    (click)="goBack()"
+    class="mt-8 px-6 py-3 bg-indigo-600 cursor-pointer text-white rounded-lg shadow-lg hover:bg-indigo-700 transition"
+  >
+    Retour à l’accueil
+  </button>
+</div>

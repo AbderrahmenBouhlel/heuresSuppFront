@@ -1,0 +1,245 @@
+<div class="w-full h-fit  min-h-[50vh] flex flex-col bg-white p-4  rounded-lg shadow-sm ">
+    <h2 class="text-black text-md font-medium mb-4">Liste des Enseignants</h2>
+
+    <!-- Filters Row -->
+    <div class="bg-gray-100 p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 2xl:flex gap-4 mb-4">
+        <app-dropdown
+            containerClass="shadow-none!" 
+            dropdownClass="shadow-md!"
+            placeholder="Département"
+            [items]="departmentDropdownItems"
+            (selectionChange)="this.adminStore.selectDepartment($event!)"
+            [canCanceal]="true"
+            [selected]="this.adminStore.selectedDepartment()"
+        >
+        </app-dropdown>
+
+        <app-dropdown 
+            containerClass="shadow-none!" 
+            dropdownClass="shadow-md!"
+            placeholder="Grade"
+            [items]="gradeDropdownItems"
+            (selectionChange)="this.adminStore.selectGrade($event!)"
+            [selected]="this.adminStore.selectedGrade()"
+            [canCanceal]="true"
+        ></app-dropdown>
+
+        <app-dropdown
+            containerClass="shadow-none!" 
+            dropdownClass="shadow-md!"
+            placeholder="État Paiement"
+            [items]="processStatusDropdownItems"
+            (selectionChange)="this.adminStore.selectProcessStatus($event!)"
+            [selected]="this.adminStore.selectedProcessStatus()"
+            [canCanceal]="true"
+        ></app-dropdown>
+
+        <app-dropdown
+            containerClass="shadow-none!" 
+            dropdownClass="shadow-md!"
+            placeholder="Role"
+            [items]="roleDropdownItems"
+            (selectionChange)="this.adminStore.selectRole($event!)"
+            [selected]="this.adminStore.selectedRole()"
+            [canCanceal]="true"
+        ></app-dropdown>
+        
+        <!-- search by enseignant name -->
+        <div class="flex sm:col-span-2 bg-background rounded-xl px-2 items-center w-full">
+            <mat-icon class="text-sm text-placeholder flex items-center">search</mat-icon>
+            <input  
+                class="text-xs placeholder:text-placeholder w-full text-secondary_text focus:outline-none" 
+                type="text" 
+                placeholder="Nom enseignant" 
+                [(ngModel)]="searchQuery"
+                (ngModelChange)="onSearchChange()"
+            />
+        </div>
+    </div>
+
+
+    <!-- Table -->
+    <div class="overflow-x-auto h-fit min-h-[20rem] flex flex-col flex-1">
+        
+        @if (teachersVM.status === 'error'){
+            <div class="flex flex-col items-center justify-center w-full gap-2 px-4 pt-6 pb-4">
+                <img 
+                    src="assets/images/notFoundImg.png" 
+                    alt="Erreur de chargement"
+                    class="object-contain w-40 xl:w-52"
+                />
+                <h3 class="text-xs sm:text-sm md:text-md font-semibold text-gray-700 text-center">
+                    <span>Erreur de chargement des enseignants. Veuillez réessayer plus tard. 😓</span>
+                </h3>
+                <button class="border border-gray-300 rounded-md px-3 py-1 cursor-pointer active:scale-95" (click)="reloadTeachers()">Réessayer</button>
+            </div>
+        }
+
+        @else if (teachersVM.status === 'loading' || isSearchingSig){
+             <table class="min-w-full table-auto text-sm ">
+                <thead>
+                    <tr class="bg-gray-100 text-left text-sm   text-secondary_text">
+                        <th class="px-4 py-3 font-medium text-left cursor-pointer">
+                            <p>Nom & Prénom</p>
+                        </th>
+                        <th class="px-4 py-3 font-medium text-left cursor-pointer">
+                            <p>Département</p>
+                        </th>
+                        <th class="px-4 py-3 font-medium text-left cursor-pointer">
+                            <p>Role</p>
+                        </th>
+                    
+                    <th class="px-4 py-3 font-medium text-left cursor-pointer">
+                            <p>Grade</p>
+                        </th>
+                        <th class="px-4 py-3 font-medium text-left cursor-pointer">
+                            <p>État Paiement</p>
+                        </th>
+                    </tr>
+                </thead>
+            
+                <tbody class="text-sm">
+                    @for (_ of [1,2,3,4,5]; track $index) {
+                        <tr class="animate-pulse">
+                            <td class="px-2 py-2">
+                            <div class="bg-gray-200 rounded h-8 w-full"></div>
+                            </td>
+                            <td class="px-2 py-2">
+                            <div class="bg-gray-200 rounded h-8 w-full"></div>
+                            </td>
+                            <td class="px-2 py-2">
+                            <div class="bg-gray-200 rounded h-8 w-full"></div>
+                            </td>
+                            <td class="px-2 py-2">
+                            <div class="bg-gray-200 rounded h-8 w-full"></div>
+                            </td>
+                            <td class="px-2 py-2">
+                            <div class="bg-gray-200 rounded h-8 w-full"></div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        @else if(teachers().length === 0){
+            <div class="flex flex-col items-center justify-center w-full gap-2 px-4 pt-6 pb-4">
+                <img 
+                    src="assets/images/notFoundImg.png" 
+                    alt="Aucun enseignant trouvé"
+                    class="object-contain w-40 xl:w-52"
+                />
+                <h3 class="text-xs sm:text-sm md:text-md font-semibold text-gray-700 text-center">
+                    <span>Oops! Aucun enseignant trouvé 😅</span>
+                </h3>
+            </div>
+        } 
+        @else {
+            <table class="min-w-full table-auto text-sm ">
+                <thead>
+                    <tr class="bg-gray-100 text-left text-sm   text-secondary_text">
+                        <th class="px-4 py-3 font-medium text-left cursor-pointer">
+                            <p>Nom & Prénom</p>
+                        </th>
+                        <th class="px-4 py-3 font-medium text-left cursor-pointer">
+                            <p>Département</p>
+                        </th>
+                        <th class="px-4 py-3 font-medium text-left cursor-pointer">
+                            <p>Role</p>
+                        </th>
+                    
+                    <th class="px-4 py-3 font-medium text-left cursor-pointer">
+                            <p>Grade</p>
+                        </th>
+                        <th class="px-4 py-3 font-medium text-left cursor-pointer">
+                            <p>État Paiement</p>
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody class="text-sm">
+                    @for (teacher of paginatedTeachers(); track $index) {
+                            <tr 
+                                class="hover:bg-gray-50 transition duration-200 cursor-pointer"
+                                (click)="goToTeacherPage(teacher)"
+                            >
+
+                                <td class="px-4 py-2">{{ teacher.user.name| displayFormat}}</td>
+                                <td class="px-4 py-2">{{ teacher.profile.department|displayFormat}}</td>
+                                <td class="px-4 py-2">{{ teacher.profile.teacherRole|displayFormat }}</td>
+                            <td class="px-4 py-2">{{ teacher.profile.currentGrade?.label | displayFormat }}</td>
+                                <td class="px-4 py-2">
+                                    <span 
+                                        class="inline-block px-3 py-1 text-xs font-medium rounded-full"
+                                        [ngClass]="{
+                                            'bg-green-100 text-green-800': teacher.overtimeProcess.currentStatus === 'MEMOIRE_PAIEMENT',
+                                            'bg-blue-100 text-blue-800': teacher.overtimeProcess.currentStatus === 'ATTENTE_DE_PAIEMENT' || teacher.overtimeProcess.currentStatus === 'VERIFIE_ENSEIGNANT',
+                                            'bg-red-100 text-red-800': teacher.overtimeProcess.currentStatus === 'RECLAMATION',
+                                            'bg-yellow-100 text-yellow-800': teacher.overtimeProcess.currentStatus === 'NON_SOUMIS' || teacher.overtimeProcess.currentStatus === 'SOUMIS_ADMIN',
+                                            
+                                        }"
+                                    >
+                                    {{ teacher.overtimeProcess.currentStatus | displayFormat}}
+                                    </span>
+                                </td>
+                            </tr>
+
+                    }  
+                </tbody>
+            </table>
+
+        }
+    </div>
+
+
+
+
+    <!-- Pagination Controls only if there are items -->
+    <div  class="pagination flex flex-col sm:flex-row items-center justify-between p-4 gap-2 mt-auto">
+
+        <span *ngIf="pagesCount() > 0" class="text-placeholder text-sm">
+            Affichage de {{ startIndex }} à {{ endIndex }} sur {{ teachers().length }} résultats
+        </span>
+        <div class="flex items-center">
+            <button class="bg-background px-2 py-1 border 
+                border-gray-200 text-sm rounded-lg hover:bg-gray-100 
+                cursor-pointer
+                "
+                    (click)="changePage(currentPage()-1)"
+                    [disabled]="currentPage() === 1"
+                    [ngClass]="{
+                        'pointer-events-none': currentPage() === 1,
+                        'text-gray-400': currentPage() === 1
+                    }"
+            >
+                Précédent
+            </button>
+            <button 
+                *ngFor="let count of pages"
+                class="mx-1 px-2 py-1 border border-gray-100 
+                    flex items-center justify-center text-sm
+                    cursor-pointer shadow-md rounded"
+                [class.bg-blue-100]="count === currentPage()"
+                (click)="changePage(count)"
+                >
+                    {{ count }}
+            </button>
+            <button class="bg-background px-2 py-1 border 
+                border-gray-200 text-sm rounded-lg hover:bg-gray-100 
+                cursor-pointer
+                "
+                [ngClass]="{
+                    'pointer-events-none': currentPage() === pagesCount() || pagesCount() === 0,
+                    'text-gray-400': currentPage() === pagesCount() || pagesCount() === 0
+                }"
+                (click)="changePage(currentPage()+1)"
+                [disabled]="currentPage() === pagesCount() || pagesCount() === 0"
+            >
+                Suivant
+            </button>
+        </div>
+    </div>
+ 
+   
+
+
+</div>

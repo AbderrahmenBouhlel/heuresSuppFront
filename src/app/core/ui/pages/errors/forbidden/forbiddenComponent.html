@@ -1,0 +1,17 @@
+
+
+<app-error-layout
+    [title]="'403 - Access Denied'"
+    [message]="'Sorry, you don’t have permission to view this page.'"
+    [imageUrl]="'assets/images/error_403.png'"
+    [actionLabel]="'Go Home'"
+    (action)="goHome()"
+    [primaryStyle]="'blue'"
+
+
+    (secondaryAction)="goBack()"
+    [secondaryActionLabel]="'Go Back'"
+    [secondaryStyle]="'gray'"
+>
+
+</app-error-layout>

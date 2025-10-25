@@ -1,0 +1,96 @@
+
+<div class="relative">
+  <!-- Bell button -->
+  <button 
+    (click)="notificationUiState.toggleDropdown()"
+    class="relative cursor-pointer flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition">
+    <!-- Bell icon -->
+    <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14V11a6 6 0 00-5-5.917V5a1 1 0 10-2 0v.083A6 6 0 006 11v3c0 .386-.147.735-.405 1.001L4 17h5m6 0v1a3 3 0 11-6 0v-1h6z"/>
+    </svg>
+
+    <!-- Unread count -->
+    @if (notificationVM.status === 'loading') {
+        <svg class="animate-spin absolute -top-1 -right-1 h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+        </svg>
+      }
+      @else {
+        <span *ngIf="unreadCount > 0" class="absolute -top-1 -right-1 px-1  py-0.5 rounded-full bg-red-600 text-white text-xs font-semibold shadow">{{ unreadCount }}+</span>
+      }
+  </button>
+
+  <!-- Dropdown -->
+   @if (notificationUiState.shouldShowDropdown()) {
+     <div class="absolute right-0 w-md lg:w-xl  mt-2 translate-x-5  bg-white rounded-lg shadow-xl ring-1 ring-gray-200 ring-opacity-5 z-50"
+       [ngClass]="{
+          'animate-slide-fade-down': notificationUiState.dropdownState() === 'opening',
+          'animate-slide-fade-up': notificationUiState.dropdownState() === 'closing'
+       }"
+       >
+
+      <div class="px-4 py-4 border-b border-gray-200">
+        <h1 class="font-semibold text-md mb-2">Notifications</h1>
+        @if (unreadCount > 0) {
+          <p class="text-sm text-gray-400">{{unreadCount}} nouvelles</p>
+        }
+        @else {
+          <p class="text-sm text-gray-400">Aucune nouvelle notification</p>
+        }
+        
+      </div>
+
+      <div class="overflow-y-auto max-h-96">
+        <app-notification-list-component
+          [selectAll]="false"
+          (select)="handleSelect($event)"
+          >
+        </app-notification-list-component>
+      </div>
+
+      <!-- Optional footer -->
+      <div class="text-center flex justify-center text-blue-400 py-3 border-t border-gray-100">
+        <div class=" cursor-pointer hover:bg-blue-50 flex rounded-lg p-2 items-center gap-2 hover:underline"
+          (click)="notificationUiState.openSidebar()"
+        >
+          <p class="text-sm">Voir toutes les notifications</p>
+          <mat-icon class="text-sm! w-fit! flex! items-center!">open_in_new</mat-icon>
+        </div>
+      </div>
+    </div>
+
+   }
+ 
+</div>
+
+
+
+<!-- Sidebar Panel -->
+@if(notificationUiState.shouldShowSidebarPanel()) {
+  <div
+     class="fixed right-0 top-0 h-screen w-xl bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out"
+     [ngClass]="{
+        'animate-slide-fade-in': notificationUiState.sideBarState() === 'opening',
+        'animate-slide-fade-out': notificationUiState.sideBarState() === 'closing'
+     }"
+    >
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-6 py-6 border-b border-gray-200">
+      <h2 class="text-base font-semibold text-gray-800">🔔 Notifications</h2>
+      <button class="text-gray-500 hover:text-gray-800 cursor-pointer" (click)="notificationUiState.closeSidebar()">✕</button>
+    </div>
+
+    <!-- Notification List -->
+    <div class="overflow-y-auto h-[calc(100vh-64px)] p-4">
+      <app-notification-list-component
+        [selectAll]="true"
+        (select)="handleSelect($event)"
+        [variant]="'sidebar'"
+      >
+      </app-notification-list-component>
+    </div>
+  </div>
+
+}

@@ -1,0 +1,86 @@
+<div class="bg-blue-50 w-full shadow-md rounded-xl p-4 sm:p-6 flex flex-col md:flex-row h-full md:justify-between md:space-x-6 relative items-stretch">
+  
+  <ng-content></ng-content>
+
+  @if (teacherInfoVM.status === 'loading') {
+    <!-- Skeleton loader -->
+    <div class="flex items-center space-x-4 sm:space-x-6 animate-pulse w-full">
+      <!-- Avatar skeleton -->
+      <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-blue-200"></div>
+      
+      <!-- Info skeleton -->
+      <div class="flex flex-col flex-1 space-y-2">
+        <div class="h-4 sm:h-5 w-28 sm:w-40 bg-blue-200 rounded"></div>
+        <div class="h-3 sm:h-4 w-20 sm:w-28 bg-blue-200 rounded"></div>
+        <div class="h-3 sm:h-4 w-40 sm:w-56 bg-blue-200 rounded"></div>
+        <div class="h-3 sm:h-4 w-32 sm:w-48 bg-blue-200 rounded"></div>
+      </div>
+    </div>
+  }
+  @else if (teacherInfoVM.status === 'ready' && teacherInfoVM.data; ) {
+
+    <!-- left content -->
+    <div class="flex items-center gap-4 sm:gap-6 md:w-1/2">
+      <!-- Avatar Circle -->
+      <div class="flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-blue-200 text-blue-800 font-bold text-base sm:text-lg">
+        {{getInitials(teacherInfoVM.data.user.name)}}
+      </div>
+
+      <!-- Info -->
+      <div class="flex flex-col text-sm sm:text-base">
+        <h2 class="text-base sm:text-lg font-semibold text-gray-800">
+          {{ teacherInfoVM.data.user.name }}
+        </h2>
+
+        @if (teacherInfoVM.data.profile.currentGrade) {
+          <p class="text-blue-600 font-medium">
+            {{ teacherInfoVM.data.profile.currentGrade.label | displayFormat }}
+          </p>
+        }
+    
+        <p class="text-gray-600">
+          Département: <span class="font-medium">Infomatique</span>
+        </p>
+        <p class="text-gray-600 truncate">
+          Email: <a href="mailto:{{ teacherInfoVM.data.user.email }}" class="text-blue-600 hover:underline">{{ teacherInfoVM.data.user.email }}</a>
+        </p>
+
+        @if (teacherInfoVM.data.profile.currentGrade) {
+          <p class="text-gray-600">
+            Quota hebdomadaire: 
+            <span class="text-blue-600 font-medium">{{ teacherInfoVM.data.profile.currentGrade.quotaHoursTd }}h/sem</span>
+          </p>
+        }
+      </div>
+    </div>
+   
+    <!-- right content -->
+    <div class="flex flex-col mt-4 md:mt-0 md:w-1/2">
+      
+      <!-- Active Reclamation Indicator -->
+      @if (hasActiveReclamation){
+        <div class="flex items-center gap-1 px-3 py-1 bg-red-50 border mb-2 md:mb-auto md:ml-auto border-red-200 text-red-600 text-xs sm:text-sm font-medium rounded-full">
+          <mat-icon class="text-sm">error_outline</mat-icon>
+          <p>Réclamation active</p>
+        </div>
+      }
+
+      <!-- year selection -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:gap-4 md:ml-auto md:mt-auto">
+        <div class="flex items-center text-sm text-black font-semibold mb-2 sm:mb-0">
+          <mat-icon class="text-gray-700/80! text-[18px]! flex! items-center! justify-center! mr-1!">calendar_month</mat-icon>
+          <p class="text-xs">Année universitaire :</p>
+        </div>
+        <app-dropdown 
+          placeholder="Sélectionner une année"
+          [items]="yearsVM()"
+          [labelKey]='"code"'
+          [selected]="this.tSpecifiqueStore.getSelectedYear()"
+          (selectionChange)="this.tSpecifiqueStore.select($event!)"
+          [enabledItems]="getActiveYears()" 
+        >
+        </app-dropdown>
+      </div>
+    </div>
+  }
+</div>

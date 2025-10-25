@@ -1,0 +1,88 @@
+<div class="w-full h-fit min-h-full flex flex-col py-8 px-14 bg-white rounded-lg shadow-md relative">
+  
+  <!-- Header skeleton -->
+  <div class="flex items-center mb-4">
+    @if (isStoreInitializing$()) {
+      <div class="w-[30px] h-[30px] rounded-full shimmer"></div>
+      <div class="ml-2 flex flex-col gap-2">
+        <div class="h-5 w-[200px] rounded-md shimmer"></div>
+        <div class="h-4 w-[280px] rounded-md shimmer"></div>
+      </div>
+    } @else {
+      <ng-container
+        *ngComponentOutlet="CalenderIcon; 
+                            inputs: { 
+                              color: '#4F46E5',
+                              width: '30',
+                              height: '30'
+                            }"
+      >
+      </ng-container>
+      <div class="ml-2">
+        <p class="text-xl font-semibold">Nouvelle Année Académique</p>
+        <p class="text-base text-gray-600">
+          Assistant de création d'une nouvelle année académique
+        </p>
+      </div>
+    }
+  </div>
+
+  <!-- Progress bar -->
+
+    <app-start-year-progress-bar></app-start-year-progress-bar>
+  
+
+  <!-- Router outlet placeholder -->
+    <router-outlet></router-outlet>
+
+
+  <hr class="my-4 border-gray-300 mt-4" />
+
+  <!-- Buttons -->
+  <div class="w-full px-4 flex justify-between items-center">
+    @if (isStoreInitializing$()) {
+      <div class="h-[35px] w-[80px] rounded-lg shimmer"></div>
+      <div class="flex gap-4">
+        <div class="h-[35px] w-[100px] rounded-lg shimmer"></div>
+        <div class="h-[35px] w-[120px] rounded-lg shimmer"></div>
+      </div>
+    } @else {
+      <button 
+        (click)="onCancelClick()"
+        class="text-sm font-semibold border border-gray-300 px-4 py-1 rounded-xl 
+                active:scale-95 cursor-pointer transition-all ease-in-out duration-200"
+        [disabled]="!canCliqkCancel$()"
+        [ngClass]="{
+            'text-gray-400 cursor-not-allowed': !canCliqkCancel$(),
+            'text-black cursor-pointer active:scale-95': canCliqkCancel$()
+        }"
+      >
+        Annuler
+      </button>
+
+      <div class="flex items-center gap-4">
+        @if (canCliqkPrev$()) {
+          <button 
+            (click)="onPrecedentClick()"
+            class="bg-black text-sm font-semibold text-white px-4 py-1 rounded-lg active:scale-95 
+                    cursor-pointer transition-all ease-in-out duration-200"
+          >
+            < Précédent
+          </button>
+        }
+        <button 
+          (click)="onNextClick()"
+          class="text-sm font-semibold text-white px-4 py-1 rounded-lg  cursor-pointer
+                  transition-all ease-in-out duration-200"
+          [disabled]="!canCliqkNext$() || isNextDisabled()"
+          [ngClass]="{
+              'bg-gray-400 cursor-not-allowed': !currentStep$().handleNext || isNextDisabled(),
+              'bg-black cursor-pointer active:scale-95': currentStep$().handleNext && !isNextDisabled()
+          }"
+        >
+          {{ currentStep$().nextBtnLabel }} >
+        </button>
+      </div>
+    }
+  </div>
+</div>

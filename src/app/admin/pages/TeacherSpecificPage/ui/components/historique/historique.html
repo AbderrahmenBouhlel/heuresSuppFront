@@ -1,0 +1,151 @@
+
+
+<div class="bg-white shadow rounded-xl p-6 w-full ">
+  
+  <!-- Header -->
+  <div class="mb-4">
+    <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+      <span class="mr-2">📄</span> Historique des Paiements
+    </h3>
+    <p class="text-sm text-gray-500">
+      Historique des heures supplémentaires et paiements par année universitaire
+    </p>
+  </div>
+
+  <!-- 📱 Mobile View: Cards -->
+  <div class="divide-y divide-gray-200 sm:hidden">
+    <!-- 🔹 Loading State -->
+    @if (historyVM.status === 'loading') {
+      @for (i of [1,2,3]; track $index) {
+        <div class="p-3 bg-white rounded-lg shadow-sm mb-2 animate-pulse">
+          <div class="h-4 w-20 bg-gray-200 rounded mb-2"></div>
+          <div class="grid grid-cols-2 gap-2 text-sm">
+            <div class="h-4 w-12 bg-gray-200 rounded"></div>
+            <div class="h-4 w-12 bg-gray-200 rounded"></div>
+            <div class="h-4 w-12 bg-gray-200 rounded"></div>
+            <div class="h-4 w-20 bg-gray-200 rounded"></div>
+          </div>
+        </div>
+      }
+    }
+
+    <!-- 🔹 Error State -->
+    @else if (historyVM.status === 'error') {
+      <div class="p-3 bg-red-50 border border-red-200 text-red-600 rounded-lg text-sm text-center">
+        ❌ Une erreur est survenue lors du chargement.
+        <button 
+          class="mt-2 px-3 py-1 bg-red-100 text-red-700 rounded-lg hover:bg-red-200"
+        >
+          Réessayer
+        </button>
+      </div>
+    }
+
+    <!-- 🔹 Ready State -->
+    @else if (historyVM.status === 'ready') {
+      @for (item of historyVM.data; track $index) {
+        <div class="p-3 bg-white rounded-lg shadow-sm mb-2">
+          <p class="text-xs text-gray-500">Année</p>
+          <p class="font-semibold text-gray-800">{{ item.academicYearCode }}</p>
+          <hr class="my-2 border-gray-200">
+
+          <div class="mt-2 grid grid-cols-2 gap-2 text-sm">
+            <div>
+              <p class="text-xs font-semibold text-black">CM Moy.</p>
+              <p class="text-sm text-gray-600">{{ item.cMoyenne }}</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-black">TD Moy.</p>
+              <p class="text-sm text-gray-600">{{ item.tdMoyenne }}</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-black">TP Moy.</p>
+              <p class="text-sm text-gray-600">{{ item.tpMoyenne }}</p>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500">Paiement</p>
+              <span class="px-2 py-1 text-xs font-semibold rounded-lg bg-green-100 text-green-700">
+                {{ item.overtimeProcess.currentStatus| displayFormat }}
+              </span>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+
+  <!-- Desktop View: Table -->
+  <div class="overflow-x-auto hidden sm:block">
+    <table class="min-w-full border-collapse">
+      <thead>
+        <tr class="bg-gray-50 text-gray-700 text-sm">
+          <th class="text-left px-4 py-2 font-medium">Année</th>
+          <th class="text-left px-4 py-2 font-medium">CM Moy.</th>
+          <th class="text-left px-4 py-2 font-medium">TD Moy.</th>
+          <th class="text-left px-4 py-2 font-medium">TP Moy.</th>
+          <th class="text-left px-4 py-2 font-medium">TD Equi Moy.</th>
+          <th class="text-left px-4 py-2 font-medium">Statut Paiement</th>
+        </tr>
+      </thead>
+      <tbody>
+
+         <!-- 🔹 Loading State -->
+        @if (historyVM.status === 'loading') {
+          @for (i of [1,2,3]; track $index) {
+            <tr class="border-t text-sm animate-pulse">
+              <td class="px-4 py-2">
+                <div class="h-4 w-20 bg-gray-200 rounded"></div>
+              </td>
+              <td class="px-4 py-2">
+                <div class="h-4 w-12 bg-gray-200 rounded"></div>
+              </td>
+              <td class="px-4 py-2">
+                <div class="h-4 w-12 bg-gray-200 rounded"></div>
+              </td>
+              <td class="px-4 py-2">
+                <div class="h-4 w-12 bg-gray-200 rounded"></div>
+              </td>
+              <td class="px-4 py-2">
+                <div class="h-4 w-12 bg-gray-200 rounded"></div>
+              </td>
+              <td class="px-4 py-2">
+                <div class="h-4 w-24 bg-gray-200 rounded"></div>
+              </td>
+            </tr>
+          }
+        }
+
+        <!-- 🔹 Error State -->
+        @else if (historyVM.status === 'error') {
+          <tr>
+            <td colspan="5" class="px-4 py-6 text-center text-red-600">
+              ❌ Une erreur est survenue lors du chargement.
+              <button 
+                class="ml-2 px-3 py-1 bg-red-100 text-red-700 rounded-lg hover:bg-red-200"
+                >
+                Réessayer
+              </button>
+            </td>
+          </tr>
+        }
+        @else if( historyVM.status == 'ready'){
+          @for (item of historyVM.data; track $index) {
+            <tr class="border-t text-sm text-gray-700">
+              <td class="px-4 py-2 font-medium">{{ item.academicYearCode }}</td>
+              <td class="px-4 py-2">{{ item.cMoyenne }}</td>
+              <td class="px-4 py-2">{{ item.tdMoyenne }}</td>
+              <td class="px-4 py-2">{{ item.tpMoyenne }}</td>
+              <td class="px-4 py-2">{{ item.TdEquiMoyenne.toFixed(2) }}</td>
+              <td class="px-4 py-2">
+                <span class="px-2 py-1 text-xs font-semibold rounded-lg bg-green-100 text-green-700">
+                  {{ item.overtimeProcess.currentStatus| displayFormat}}
+                </span>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

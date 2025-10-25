@@ -1,0 +1,71 @@
+<div class="bg-gray-50 mb-3 p-3 rounded-2xl shadow-sm">
+  <!-- Header: year and count -->
+  <div class="flex flex-col px-1.5">
+    <div class="flex items-center gap-1.5">
+      <p class="text-sm font-semibold">Année 2024-2025</p>
+    </div>
+    <p class="text-xs text-gray-600">1 décision administrative</p>
+  </div>
+
+  <!-- Reclamation card -->
+  <div class="mt-3 p-2 border-t border-gray-300">
+    <div class="flex gap-2 items-start border border-gray-200 rounded-lg p-3 flex-col sm:flex-row">
+      
+      <!-- Status badge -->
+      <div [ngClass]="{
+            'bg-red-100 text-red-600': reclamationStatus === 'REJECTED',
+            'bg-green-100 text-green-600': reclamationStatus === 'RESOLVED'
+          }"
+          class="p-2 self-start rounded-full flex items-center justify-center flex-shrink-0">
+        <mat-icon class="text-sm">
+          {{ reclamationStatus === 'REJECTED' ? 'close' : 'check' }}
+        </mat-icon>
+      </div>
+
+      <!-- Content -->
+      <div class="flex-1 w-full">
+        <!-- Main info -->
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center text-xs text-gray-700 font-medium gap-1">
+          <p [ngClass]="{
+                'text-red-800': reclamationStatus === 'REJECTED',
+                'text-green-800': reclamationStatus === 'RESOLVED'
+              }"
+              class="font-semibold">
+            {{ reclamationStatus === 'RESOLVED' ? 'Acceptée par Admin' : 'Rejetée par Admin' }}
+          </p>
+          
+          <!-- Dates -->
+          <div class="flex flex-col sm:flex-row sm:gap-3 text-gray-500 text-[11px]">
+            <span>
+              <strong>Reclamée :</strong>
+              @if(reclaimedAt) {
+                {{ reclaimedAt | date:'dd-MM-yyyy' }}
+              } @else {
+                date indisponible
+              }
+            </span>
+            <span>
+              <strong>Traitée :</strong>
+              @if(handledAt ) {
+                {{ handledAt | date:'dd-MM-yyyy' }}
+              } @else {
+                date indisponible
+              }
+            </span>
+          </div>
+        </div>
+
+        <!-- Message / justification -->
+        <div class="mt-2 p-2 rounded bg-gray-100 text-sm text-gray-700 max-h-36 overflow-y-auto">
+          @if(reclamationStatus === 'REJECTED') {
+            <p class="font-semibold text-red-800 mb-1">Justification du rejet :</p>
+          }
+          @else if(reclamationStatus === 'RESOLVED'){
+            <p class="font-semibold text-green-800 mb-1">Modifications appliquées :</p>
+          }
+          <p class="break-words">{{ message || 'Aucune information fournie.' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

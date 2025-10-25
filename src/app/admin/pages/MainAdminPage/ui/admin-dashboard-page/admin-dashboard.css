@@ -1,0 +1,24 @@
+
+
+::ng-deep .mdc-tab:hover{
+    background-color: rgba(240, 240, 240, 0.1) !important; 
+    
+
+}
+
+::ng-deep .mdc-tab .mat-ripple :active{
+    background-color: #ffffff !important;
+    
+
+}
+
+::ng-deep .mat-mdc-tab .mdc-tab-indicator__content--underline {
+  border-color: #6587f5 !important; 
+  border-width: 1px !important;     
+}
+
+
+::ng-deep .mat-mdc-tab-group {
+  display: block !important;
+  height: auto !important;
+}

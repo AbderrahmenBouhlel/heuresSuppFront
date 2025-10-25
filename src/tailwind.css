@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+
+
+@theme {
+    /* Brand palette (from the logo) */
+    --color-iss-blue-500: #6091ba; /* main blue */
+    --color-iss-blue-600: #5a8db7; /* slightly deeper blue */
+    --color-iss-gray-700: #4f4f50; /* charcoal */
+    --color-iss-gray-800: #484849; /* dark gray */
+    --color-white: #ffffff;
+  
+    /* Nice semantic aliases */
+    --color-primary: var(--color-iss-blue-500);
+    --color-primary-600: var(--color-iss-blue-600);
+    --color-muted: var(--color-iss-gray-700);
+    --color-foreground: var(--color-iss-gray-800);
+    --color-background: var(--color-white);
+
+
+    --animate-slide-fade-in: fade-in .5s ease-in-out forwards ;
+    @keyframes fade-in {
+      0% {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    --animate-slide-fade-out: fade-out .5s ease-in-out forwards ;
+    @keyframes fade-out {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      
+    }
+
+
+  /* Slide and fade  animation */
+    --animate-slide-fade-up: slide-fade-up 0.3s ease-in-out forwards;
+    @keyframes slide-fade-up {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+    }
+
+    --animate-slide-fade-down: slide-fade-down 0.3s ease-in-out forwards;
+    @keyframes slide-fade-down {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+  }

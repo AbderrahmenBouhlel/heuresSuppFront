@@ -1,0 +1,82 @@
+<div 
+    class="shadow-lg border 
+        overflow-hidden h-full
+        flex flex-col items-center py-2 px-2 transition-all duration-300
+    border-gray-200 bg-white"
+    [ngStyle]="{
+        width: expanded() ? '320px' : sideBarWidthCollapsed
+    }"
+    >
+    <div 
+        [ngClass]="{
+            'rotate-180 ml-auto mr-1': expanded(),
+            'rotate-0': !expanded()
+        }"
+        class="flex items-center justify-center cursor-e-resize h-[32px] w-[32px] hover:bg-gray-200 rounded-lg border-gray-200"
+        (click)="toggleSideBar()"
+    >   
+        <img src="/assets/images/svgs/sideBarToggle.svg" alt="" class="w-6 h-6">
+    </div>
+
+
+
+    <ul class="w-full h-full flex flex-col ">
+        @for (item of sideBarItems; track $index) {
+            <li class="flex items-center w-full relative h-14  p-2 my-2 cursor-pointer justify-start   rounded-lg "
+                mat-raised-button
+                [matTooltip]="!expanded() ? item.title : ''"
+                matTooltipPosition="right"
+                [matTooltipDisabled]="expanded()"
+                [ngClass]="{
+                    'gap-4': expanded(),
+                    'bg-indigo-50' : isCurrentSeleted(item),
+                    'hover:bg-gray-100': !isCurrentSeleted(item),
+                    'mt-auto': item.id === 'logout'
+                }"
+                (click)="handleSelect(item)">
+
+                <div 
+                    class="flex items-center justify-center h-7 flex-shrink-0 rounded-lg"
+                    [ngClass]="{
+                        'mr-2': expanded(),
+                    }"
+                    [ngStyle]="{
+                        width: halfSideBarWidth,
+                    }"
+                >
+                 
+                    <ng-container
+                    *ngComponentOutlet="item.icon; 
+                                        inputs: { color: isCurrentSeleted(item) ? '#4F46E5' : 'black' }">
+                    </ng-container>
+                   
+                   
+                </div>
+                <div 
+                    class="flex flex-col w-72 absolute left-10 shrink-0 transition-all duration-500"
+                    [ngClass]="{
+                        'opacity-100 ml-2': expanded(),
+                        'opacity-0': !expanded()
+                    }"
+                >
+                    <p 
+                        class="text-sm font-semibold"
+                        [ngClass]="{
+                            'text-indigo-600': isCurrentSeleted(item),
+                        }"
+                    >
+                        {{item.title}}
+                    </p>
+                    <p class="text-xs text-gray-500">
+                        {{item.subTitle}}
+                    </p>
+                </div>
+                   
+           
+
+            </li>
+
+        }
+    </ul>
+    
+</div>

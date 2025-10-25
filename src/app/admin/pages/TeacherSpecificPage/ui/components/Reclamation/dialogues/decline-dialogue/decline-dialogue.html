@@ -1,0 +1,91 @@
+<div class="bg-white shadow-sm border overflow-y-auto max-h-[85vh] border-gray-200 rounded-xl p-4">
+
+    <h1 class="font-semibold text-xl">Rejeter avec justification</h1>
+    <p class="text-sm text-gray-600">Veuillez fournir une justification détaillée pour le rejet de cette réclamation.</p>
+
+
+    <!-- reclmation brief details panel-->
+    <div class="bg-red-50 border border-red-200 p-4 rounded-lg my-4">
+        <!-- reclamtion claims -->
+        <div class="flex flex-wrap gap-1.5 min-w-0">
+            @for (claim of sem1Claims; track $index) {
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-white border border-gray-200 text-gray-700 truncate">
+                Sem 1 / {{ claim }}
+            </span>
+            }
+            @for (claim of sem2Claims; track $index) {
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-white border border-gray-200 text-gray-700 truncate">
+                Sem 2 / {{ claim }}
+            </span>
+            }
+        </div>
+        <!-- reclamation message -->
+        <div role="article" aria-label="Message de réclamation"
+            class="rounded-md p-3 max-h-40 overflow-y-auto bg-gray-50 border-l-4 border-red-300 text-sm text-gray-700 italic mt-4">
+            <div class="flex items-start gap-1.5">
+                <span class="text-base" aria-hidden="true">💬</span>
+                <p class="break-words text-sm text-gray-700 italic">
+                    {{ reclmationMessage || "Aucun message fourni par l'enseignant." }}
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+
+    <hr class="my-4 border-gray-200" />
+
+
+    <!-- jutification message generation -->
+    <div class="border bg-gray-50/50 border-gray-200 rounded-lg p-4 mt-8">
+        <div class="flex items-center justify-between">
+            <p class="font-semibold">Justification de rejet</p>
+            <!-- update stauts pending/completed-->
+            @if(isPending()){
+                <p class="text-gray-500 text-sm bg-gray-50 rounded-xl px-2 border border-gray-200">en attente</p>
+            }
+            @else {
+                <p class="text-red-500 text-sm bg-red-50 rounded-xl px-2 border border-red-200">prêt à envoyer</p>
+            }
+           
+        </div>
+
+        <textarea 
+            name="" 
+            id=""
+            placeholder="Fournissez une justification détaillée pour le rejet de cette réclamation..."
+            class="w-full mt-2 border border-none rounded-md px-3 py-2 
+            placeholder:text-gray-400
+            resize-none h-28 bg-gray-200/50
+            text-sm focus:outline-none focus:ring-2 focus:ring-gray-500"
+            [(ngModel)]="justificationMessage"
+        ></textarea>
+        
+
+    </div>
+
+
+    <!-- final action btns -->
+    <div class="flex  items-center justify-between gap-4 px-8 mt-6">
+        <button 
+            class="px-4 text-sm py-2 rounded-md flex-1 bg-white border border-gray-300
+                hover:bg-gray-100 hover:border-gray-400 cursor-pointer
+             text-black transition-colors duration-150 ease-in-out"
+            (click)="onCancel()"
+        >
+            Annuler
+        </button>
+        <button 
+            class="px-4 py-2 flex-1 rounded-md bg-red-600 text-white transition-colors duration-150 ease-in-out"
+            (click)="onAccept()"
+            [disabled]="isPending()"
+            [ngClass]="{
+                'cursor-not-allowed opacity-50': isPending(),
+                'cursor-pointer hover:bg-red-700': !isPending(),
+            }"
+        >
+            Confirmer le rejet
+        </button>
+     
+
+</div>

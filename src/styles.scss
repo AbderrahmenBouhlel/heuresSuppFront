@@ -1,1 +1,187 @@
-/* You can add global styles to this file, and also import other style files */
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+
+
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+/* Global reset for full viewport */
+html, body {
+  height: 100%;
+  width: 100% !important;
+  overflow-x: hidden;
+
+  font-size: 14px;
+  background-color: rgba($color: #cccccc, $alpha: 0.1);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+
+
+/* =============================
+   Toast Styles (ngx-toastr)
+   ============================= */
+
+/* Shared toast base */
+#toast-container > div {
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeSlide 0.4s ease forwards;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px !important;
+  padding: 6px 12px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  font-size: 14px !important;
+  cursor: default !important;      /* Non-clickable */
+  pointer-events: none !important; /* Ignore clicks */
+  width: fit-content;                /* Prevent super wide toast */
+  white-space: nowrap;               /* Keep single line */
+  overflow: hidden;
+  text-overflow: ellipsis;          /* Truncate long text with ... */
+  transform: translateY(15px);
+  font-weight: 600 !important;
+  font-size: 13px;
+  line-height: 1.2;
+  word-break: break-word; /* Wrap text nicely if necessary */
+  max-height: 60px;        /* Limit toast height */
+}
+
+/* Animation keyframes */
+@keyframes fadeSlide {
+  to {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+}
+
+/* Success Toast */
+.toast-success {
+  background: linear-gradient(135deg, #4caf50, #81c784) !important;
+  color: white !important;
+}
+
+/* Error Toast */
+.toast-error {
+  background: linear-gradient(135deg, #ff6b6b, #ff8c94) !important; /* soft red/pink gradient */
+  color: white !important;
+}
+
+/* Error Warning */
+.toast-warning {
+  background: linear-gradient(135deg, #ff9800, #ffc107) !important; /* soft orange gradient */
+  color: white !important;
+}
+
+
+/// claim dialog styles
+.claim-dialog .mdc-dialog__surface { 
+  border-radius: 8px !important; 
+}
+
+
+.accept-claim-dialog .mdc-dialog__surface { 
+    border-radius: 8px !important; 
+}
+
+
+
+
+// date picker toggler
+
+.datepicker-toggle button {
+    background-color: transparent;  /* dark elegant blue */
+    color: rgb(63, 63, 63) !important;                 /* icon color */
+    border-radius: 0.375rem;     /* matches your input */
+    padding: 0 0.5rem;
+    transition: background-color 0.2s, transform 0.2s;
+    height: 100%  ;
+}
+
+/* Hover effect */
+.datepicker-toggle button:hover {
+    background-color: rgb(206, 206, 206);  /* slightly brighter on hover */
+}
+
+/* Active / focus effect */
+.datepicker-toggle button:focus {
+    outline: none;
+}
+
+.datepicker-toggle button.mat-mdc-icon-button .mat-ripple,
+.datepicker-toggle button.mat-mdc-icon-button .mdc-icon-button__ripple {
+    display: none !important;
+}
+
+
+
+.mat-datepicker-content {
+  background-color: var(--color-stone-100) !important; /* Equivalent to bg-stone-200 */
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  border: var(--color-indigo-200)  1px solid !important;
+}
+
+
+.mat-calendar-body-cell-content {
+  color: black !important;
+  border-color: #818cf8 !important;
+}
+
+.mat-calendar-body-selected{
+  background-color: #c7d2fe !important;
+}
+
+
+
+/*  shimmer effect */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #f1f1f1 25%,
+    #e5e5e5 50%,
+    #f1f1f1 75%
+  );
+  background-size: 2000px 100%;
+  animation: shimmer 2s infinite linear;
+}

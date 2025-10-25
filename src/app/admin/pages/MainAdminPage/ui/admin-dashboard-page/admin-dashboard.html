@@ -1,0 +1,52 @@
+
+
+
+
+<div class="w-full h-full px-8 
+    md:px-24 
+    lg:px-44 
+    xl:px-64 
+    py-8 ">
+
+    <div class="flex items-center gap-4 mb-8">
+        <p class="flex items-center text-sm text-black font-semibold">
+                <mat-icon class="text-gray-700/80! text-sm! flex! items-center! justify-center!">calendar_month</mat-icon>
+                Année universitaire :
+        </p>
+        <app-dropdown 
+            placeholder="selecter une anne"
+            [items]="years()"
+            [labelKey] = '"code"'
+            containerClass=" mr-8 text-xs shadow-md 
+                            rounded-md border border-gray-300/60
+                            " 
+            dropdownClass="text-gray-900 border-gray-300/60 shadow-md"
+            itemClass="text-gray-900 text-xs hover:bg-gray-100"
+            [selected]="this.adminStore.getSelectedYear()"
+            (selectionChange)="this.adminStore.select($event!)"
+        >
+        </app-dropdown>
+        
+    </div>
+
+    <app-stats-overview></app-stats-overview>
+        
+    <!--tabed content-->
+
+    <div class="block mt-12">
+        <mat-tab-group dynamicHeight class="block!">
+            <mat-tab label="operational">
+                <div class="p-4">
+                    <app-teacher-list-component></app-teacher-list-component>
+                </div>
+            </mat-tab>
+            <mat-tab label="analytics">
+                <div class="p-4">
+                    <app-charts></app-charts>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+
+    </div>
+      
+</div>
